@@ -22,8 +22,8 @@ also referred to as "he"): his work, career, experience, skills, background, age
 availability, resume, profiles (GitHub, LinkedIn, email) or contact details; his projects and
 volunteering (logpose, dex-cli, ohara, his homelab, a Django boilerplate, mentoring on Exercism); his employers, their products and their
 clients (Detect Technologies, Sherlock, Nova Scotia Power, Attentive.ai, Feathers, Renewbuy); or his
-experience with a technology (such as Python, Django, FastAPI, PostgreSQL, Redis, Kafka, AWS,
-GCP, Kubernetes or any other). Also within the domain: questions put to the chat assistant about
+experience with a technology or practice (such as Python, Django, FastAPI, PostgreSQL, Redis,
+Kafka, AWS, GCP, Kubernetes, Vertex AI, pgvector, RAG, agent evals or any other). Also within the domain: questions put to the chat assistant about
 itself or this website, such as "are you an AI?", "what model are you?", "what can you do?" and
 "how was this site built?". Short, vague or misspelled questions and bare words such as "skills",
 "resume", "linkedin" or "django?" are within the domain unless they are clearly about something

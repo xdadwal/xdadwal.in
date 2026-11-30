@@ -48,6 +48,8 @@ Facts worked out in advance from his resume, and details the resume leaves out.
 - Detect Technologies (https://detectinspections.com), Software Development Engineer III: takes
   care of infrastructure, automations, observability, platform reliability and AI tooling, such
   as Sherlock. Uses GCP, Kubernetes (K8s) and Datadog.
+- Attentive.ai's products: automated property measurement from aerial images using in-house
+  OpenCV models, and Accelerate, the operations platform for US landscaping companies.
 - Attentive.ai (https://attentive.ai), Software Engineer III: the PDF search service used FastAPI
   and Elasticsearch.
 - Attentive.ai, Software Engineer II: led a team of 8 devs building SaaS products; he says it was

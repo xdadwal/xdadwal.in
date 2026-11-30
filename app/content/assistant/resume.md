@@ -12,7 +12,8 @@ and evals.
 
 ## Skills
 
-- Backend: Python, Django, FastAPI, Celery, Redis, PostgreSQL, Node.js, Express.js, MongoDB
+- Backend: Python, Django, FastAPI, Celery, Redis, PostgreSQL, JavaScript, Node.js, Express.js,
+  MongoDB
 - AI/LLM: agentic AI, tool calling, RAG, agent evals, pgvector, Vertex AI
 - Cloud & Infra: GCP, AWS, Docker, Kubernetes (GKE), Pub/Sub, Kafka, CI/CD
 
