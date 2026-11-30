@@ -3,7 +3,7 @@
 PROFILE: dict = {
     "name": "Akshay Dadwal",
     "handle": "xdadwal",
-    "job_title": "Software Engineer",
+    "job_title": "AI/Backend Engineer",
     "summary": "Backend engineer, homelab tinkerer and builder.",
     "profiles": {
         "GitHub": "https://github.com/xdadwal",
