@@ -13,7 +13,7 @@ Facts worked out in advance from his resume, and details the resume leaves out.
 ## Career at a glance
 
 - He started as a software engineer in August 2018, the year he finished his B.Tech.
-- He presents himself as an AI/Backend engineer: after years of backend work he now builds
+- He presents himself as an AI/Backend Engineer: after years of backend work he now builds
   production AI agents. At Detect he designed and built Sherlock, an agentic AI platform that
   triages and debugs production incidents (about 80% faster resolution), then added an AI code
   reviewer and RAG-based long-term memory to it. His own project logpose is an agent library.
