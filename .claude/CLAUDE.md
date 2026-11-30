@@ -87,6 +87,13 @@ requirements.txt       # runtime + dev dependencies (pip)
 ruff.toml              # ruff linter/formatter config
 ```
 
+## Operations
+
+The chat assistant (content files, settings, reviewing chats), deployment and caching are
+documented in `.claude/operations.md`. Read it before changing the assistant, `app/config.py`,
+`env.example`, `deploy/` or anything served from `static/`. Keep it current when they change.
+`README.md` is for people browsing the portfolio: keep it short, with no implementation details.
+
 ## Commands
 
 ```bash
