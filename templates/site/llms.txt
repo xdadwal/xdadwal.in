@@ -2,7 +2,7 @@
 {% autoescape false -%}
 # {{ profile.name }}
 
-> {{ profile.job_title }}. {{ profile.summary }} This is his personal site, xdadwal.in.
+> {{ profile.summary }} This is his personal site, xdadwal.in.
 {% if assistant_panel %}
 An assistant on every page of the site answers questions about his work, projects and writing.
 {% endif %}
