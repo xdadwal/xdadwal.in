@@ -1,7 +1,7 @@
 # xdadwal.in
 
 The source for [xdadwal.in](https://xdadwal.in), my personal website. I'm Akshay Dadwal, an
-AI/Backend engineer.
+AI/Backend Engineer.
 
 ## What's on it
 
