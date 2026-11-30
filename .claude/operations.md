@@ -31,8 +31,8 @@ paragraph too, or short questions about it may be blocked.
 
 ### Settings
 
-Copy `env.example` to `.env` (never committed) and fill in the blank keys; it lists every setting
-with its default. The app loads `.env` into the
+Copy `env.example` to `.env` (never committed) and fill in the blank keys; it lists the settings
+with their defaults. The app loads `.env` into the
 process environment at startup; variables already exported in the shell or set by systemd win.
 
 Model access is configured through logpose's own variables. logpose reads them itself; the app
@@ -65,10 +65,18 @@ logpose has no variable for these, so the app reads them:
 | `ASSISTANT_GUARD_TIMEOUT_SECONDS` | `2.5` | Time allowed for the topic check; on timeout the message is let through |
 | `ASSISTANT_RETENTION_DAYS` | `30` | How long chats, ratings and the visitor cookie are kept |
 | `ASSISTANT_FEEDBACK_DB_PATH` | `feedback.db` | Ratings database; the systemd unit sets `/var/lib/portfolio/feedback.db` |
-| `ASSISTANT_RATE_LIMIT_PER_IP` | `20` | Messages per visitor per 10 minutes; `0` = no limit |
+| `ASSISTANT_RATE_LIMIT_PER_IP` | `20` | Messages per visitor per window; `0` = no limit |
+| `ASSISTANT_RATE_LIMIT_WINDOW_SECONDS` | `600` | Length of that per-visitor window (10 minutes) |
 | `ASSISTANT_RATE_LIMIT_PER_DAY` | `1000` | Messages per day across all visitors; `0` = no limit |
 
 Set a monthly budget on the OpenAI project as a second ceiling on spend.
+
+Two site-wide settings, also in `app/config.py`:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SITE_URL` | `https://xdadwal.in` | Absolute URLs in canonical links, Open Graph tags, JSON-LD, the sitemap and `llms.txt` |
+| `DEBUG` | `false` | `true` lets the chat cookie work over plain `http://localhost`; keep `false` on the server |
 
 ### Reviewing chats
 
@@ -114,6 +122,9 @@ the Ohara deployment; do not bind Uvicorn to a public interface.
 
 Nginx (configured in the ohara repo, not here) caches versioned CSS and fonts for a year
 (`immutable`) and images for a week; HTML is never cached. That is safe because templates link
-static files through `static_url()`, which adds `?v=<content hash>`: a rebuilt `output.css` or
-re-fetched font gets a new URL, so visitors pick it up on their next page load. After changing
+static files through `static_url()`, which adds `?v=<content hash>`: a rebuilt `output.css`, a
+font re-fetched with `python -m scripts.fetch_fonts` (it rewrites the hashes in
+`static/css/fonts.css`, so rebuild CSS after it) or a replaced `og.png` gets a new URL, and
+visitors pick it up on their next page load. Favicons and app icons are linked without a version,
+so a replacement there takes up to a week to reach returning visitors. After changing
 templates or `input.css`, always rebuild CSS on the server before restarting.
