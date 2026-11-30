@@ -13,10 +13,12 @@ Facts worked out in advance from his resume, and details the resume leaves out.
 ## Career at a glance
 
 - He started as a software engineer in August 2018, the year he finished his B.Tech.
-- He is a software engineer and an AI engineer: after years of backend work he now builds
+- He presents himself as an AI/Backend Engineer: after years of backend work he now builds
   production AI agents. At Detect he designed and built Sherlock, an agentic AI platform that
   triages and debugs production incidents (about 80% faster resolution), then added an AI code
   reviewer and RAG-based long-term memory to it. His own project logpose is an agent library.
+- The AI skills on his resume (Vertex AI, pgvector and agent evals) are what he used while
+  building Sherlock at Detect.
 - He does not build or train machine-learning models, including the in-house computer-vision
   models at Attentive.ai and Detect. At Detect he consumes those models through data pipelines
   over the inspection images.
@@ -46,6 +48,8 @@ Facts worked out in advance from his resume, and details the resume leaves out.
 - Detect Technologies (https://detectinspections.com), Software Development Engineer III: takes
   care of infrastructure, automations, observability, platform reliability and AI tooling, such
   as Sherlock. Uses GCP, Kubernetes (K8s) and Datadog.
+- Attentive.ai's products: automated property measurement from aerial images using in-house
+  OpenCV models, and Accelerate, the operations platform for US landscaping companies.
 - Attentive.ai (https://attentive.ai), Software Engineer III: the PDF search service used FastAPI
   and Elasticsearch.
 - Attentive.ai, Software Engineer II: led a team of 8 devs building SaaS products; he says it was

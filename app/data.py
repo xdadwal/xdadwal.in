@@ -3,8 +3,8 @@
 PROFILE: dict = {
     "name": "Akshay Dadwal",
     "handle": "xdadwal",
-    "job_title": "Software Engineer",
-    "summary": "Backend engineer, homelab tinkerer and builder.",
+    "job_title": "AI/Backend Engineer",
+    "summary": "AI/Backend Engineer, homelab tinkerer and builder.",
     "profiles": {
         "GitHub": "https://github.com/xdadwal",
         "LinkedIn": "https://linkedin.com/in/xdadwal",
@@ -15,8 +15,9 @@ PROJECTS: list[dict] = [
     {
         "title": "logpose",
         "description": (
-            "A provider-neutral agent loop for Python: typed tools, streaming events, "
-            "sessions and input guardrails. It runs the assistant on this site."
+            "A provider-neutral Python library for building LLM agents: an agent loop, "
+            "tool calling, guardrails, context compaction and OpenTelemetry traces. "
+            "It runs the assistant on this site."
         ),
         "tags": ["Python", "LLM agents", "asyncio"],
         "url": "https://github.com/xdadwal/logpose",
