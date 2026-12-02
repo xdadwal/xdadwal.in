@@ -26,9 +26,15 @@ class GuardrailContent(BaseModel):
 class PanelContent(BaseModel):
     """`panel.md`: the copy visitors see in the floating ask bar and the chat panel."""
 
+    heading: NonEmptyStr | None = None
     greeting: NonEmptyStr
     placeholder: NonEmptyStr
+    starters_label: NonEmptyStr | None = None
     starters: list[str] = []
+    # The row of links under an answer, named from `related_pages`, the projects and the
+    # profiles. Without `related_label` the row is hidden.
+    related_label: NonEmptyStr | None = None
+    related_pages: dict[str, NonEmptyStr] = {}
     credit: NonEmptyStr | None = None
     credit_url: HttpUrl | None = None
     # The "email Akshay" button under a reply that gives his address. `{question}` in the body

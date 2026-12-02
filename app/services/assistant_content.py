@@ -1,12 +1,13 @@
 """Reads the assistant's `.md` content files and assembles the model's system prompt."""
 
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import frontmatter
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from app.data import PROJECTS
+from app.data import PROFILE, PROJECTS
 from app.models.assistant import ContextContent, GuardrailContent, PanelContent
 from app.services.blog import get_all_posts
 
@@ -52,6 +53,34 @@ def load_guardrails() -> GuardrailContent:
 def load_panel() -> PanelContent:
     post = _load("panel.md")
     return _validate(PanelContent, "panel.md", dict(post.metadata))
+
+
+def link_key(href: str, site_host: str) -> str:
+    """The form both this module and the chat panel reduce a link to before naming it.
+
+    Host without "www." plus path without a trailing slash, so the same page written with or
+    without "https://www." matches; a link on this site (`site_host`) is the path alone. Keep in
+    step with `linkKey()` in templates/partials/assistant.html.
+    """
+    parts = urlsplit(href)
+    path = "/" + parts.path.lstrip("/")
+    path = path.rstrip("/") or "/"
+    host = (parts.hostname or "").removeprefix("www.")
+    return f"{host}{path}" if host and host != site_host else path
+
+
+def related_names(panel: PanelContent, site_url: str) -> dict[str, str]:
+    """Names for the links shown under an answer, keyed by `link_key()`."""
+    site_host = (urlsplit(site_url).hostname or "").removeprefix("www.")
+
+    def key(href: str) -> str:
+        return link_key(href, site_host)
+
+    names = {key(path): name for path, name in panel.related_pages.items()}
+    names.update({key(url): name for name, url in PROFILE["profiles"].items()})
+    names.update({key(p["url"]): p["title"] for p in PROJECTS if p.get("url")})
+    names.update({key(f"/blog/{post.slug}"): post.title for post in get_all_posts()})
+    return names
 
 
 def _projects_section() -> str:
