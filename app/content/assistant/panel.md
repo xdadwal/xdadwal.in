@@ -1,9 +1,22 @@
 ---
 # What visitors see in the floating ask bar and the chat panel.
-greeting: "Hi! I can answer questions about Akshay's work, projects and writing."
+# The panel before the first message: heading, greeting, then the starter questions under
+# starters_label. Remove heading or starters_label to hide them.
+heading: "Hi, how can I help?"
+greeting: "I can answer questions about Akshay's work, projects and writing."
 placeholder: "Ask a question…"
+starters_label: "Suggested prompts"
 starters:
-  - "Tell me about Akshay's work."
+  - "Introduce me to Akshay"
+  - "Tell me about his recent work"
+# Links under an answer, repeating the pages, projects and profiles it mentions. Projects and
+# profiles are named from app/data.py, blog posts by their titles, and the site pages below.
+# A link not named anywhere shows its address. Remove related_label to hide the row.
+related_label: "Related resources"
+related_pages:
+  /: "Home"
+  /projects: "Projects"
+  /blog: "Blog"
 # Credit under the message box. Remove credit to hide it; without credit_url it is plain text.
 credit: "Powered by logpose"
 credit_url: "https://github.com/xdadwal/logpose"

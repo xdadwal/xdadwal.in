@@ -1,11 +1,40 @@
 {# Assistant: a floating ask bar that opens the chat panel. All visible copy comes from
    app/content/assistant/panel.md. #}
 {% if assistant_panel %}
+{#- The text of `source` (a JavaScript expression) with its web addresses, email addresses and
+    site paths as links. Its parent preserves whitespace, so the tags are joined with
+    whitespace-trimming comments rather than line breaks. #}
+{% macro linked(source) -%}
+<template x-for="(part, at) in segments({{ source }})" :key="at">
+  {#- -#}
+  <span>
+    {#- -#}
+    <template x-if="part.href">
+      {#- -#}
+      <a :href="part.href" x-text="part.text"
+         :target="part.external ? '_blank' : null"
+         :rel="part.external ? 'noopener noreferrer' : null"
+         class="text-primary underline underline-offset-4 decoration-outline hover:decoration-primary transition-colors duration-200"></a>
+      {#- -#}
+    </template>
+    {#- -#}
+    <template x-if="!part.href">
+      {#- -#}
+      <span x-text="part.text"></span>
+      {#- -#}
+    </template>
+    {#- -#}
+  </span>
+  {#- -#}
+</template>
+{%- endmacro %}
 {# `contents` keeps this wrapper out of the page layout, so the bar below is a direct flex child
    of <body> and can stick to the bottom of the screen until the footer scrolls into view. #}
 <div x-data="assistant()" @keydown.window="onKey($event)" class="contents"
      data-contact-subject="{{ assistant_panel.contact_subject }}"
-     data-contact-body="{{ assistant_panel.contact_body }}">
+     data-contact-body="{{ assistant_panel.contact_body }}"
+     data-site-url="{{ site_url }}"
+     data-links="{{ assistant_links | tojson }}">
 
   <!-- Ask bar: floats at the bottom of the screen while scrolling, and rests just above the
        footer at the end of the page. Kept in the layout (invisible) while the panel is open so
@@ -61,14 +90,26 @@
     <div x-ref="list" class="flex-1 overflow-y-auto px-gutter py-6 flex flex-col gap-6" aria-live="polite" :aria-busy="streaming">
 
       <!-- Empty state -->
-      <div x-show="messages.length === 0" class="flex flex-col gap-4">
-        <p class="font-body-md text-body-md text-on-surface-variant">{{ assistant_panel.greeting }}</p>
-        {% for question in assistant_panel.starters %}
-        <button type="button" data-q="{{ question }}" @click="ask($el.dataset.q)"
-                class="text-left px-4 py-3 rounded-none border border-outline-variant font-body-md text-body-md text-on-surface hover:bg-surface-container-high transition-colors duration-200">
-          {{ question }}
-        </button>
-        {% endfor %}
+      <div x-show="messages.length === 0" class="flex flex-col gap-8">
+        <div class="flex flex-col gap-1">
+          {% if assistant_panel.heading %}
+          <h2 class="font-body-lg text-body-lg font-semibold text-on-surface">{{ assistant_panel.heading }}</h2>
+          {% endif %}
+          <p class="font-body-md text-body-md text-on-surface-variant">{{ assistant_panel.greeting }}</p>
+        </div>
+        {% if assistant_panel.starters %}
+        <div class="flex flex-col gap-3">
+          {% if assistant_panel.starters_label %}
+          <p class="font-label-caps text-label-caps text-outline uppercase">{{ assistant_panel.starters_label }}</p>
+          {% endif %}
+          {% for question in assistant_panel.starters %}
+          <button type="button" data-q="{{ question }}" @click="ask($el.dataset.q)"
+                  class="text-left px-4 py-3 rounded-none border border-outline-variant font-body-md text-body-md text-on-surface hover:bg-surface-container-high hover:border-outline transition-colors duration-200">
+            {{ question }}
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
 
       <template x-for="(message, index) in messages" :key="index">
@@ -90,42 +131,57 @@
           <!-- Assistant -->
           <template x-if="message.role === 'assistant'">
             <div class="flex flex-col items-start gap-2">
-              {# The answer is plain text; web addresses, email addresses and site paths in it are
-                 shown as links. The paragraph preserves whitespace, so the tags inside it are
-                 joined with whitespace-trimming comments rather than line breaks. #}
-              <p x-show="message.text"
-                 class="font-body-md text-body-md text-on-surface-variant whitespace-pre-wrap break-words">
-                {#- -#}
-                <template x-for="(part, at) in segments(message.text)" :key="at">
-                  {#- -#}
-                  <span>
-                    {#- -#}
-                    <template x-if="part.href">
-                      {#- -#}
-                      <a :href="part.href" x-text="part.text"
-                         :target="part.external ? '_blank' : null"
-                         :rel="part.external ? 'noopener noreferrer' : null"
-                         class="text-primary underline underline-offset-4 decoration-outline hover:decoration-primary transition-colors duration-200"></a>
-                      {#- -#}
+              {# The answer is plain text: paragraphs, and lines starting with "- " shown as a list.
+                 Nothing in it is read as HTML. #}
+              <div x-show="message.text"
+                   class="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant break-words">
+                <template x-for="(block, n) in blocks(message.text)" :key="n">
+                  <div>
+                    <template x-if="block.items">
+                      <ul class="flex flex-col gap-1 pl-5 list-disc marker:text-outline">
+                        <template x-for="(item, line) in block.items" :key="line">
+                          <li class="whitespace-pre-wrap">{{ linked("item") }}</li>
+                        </template>
+                      </ul>
                     </template>
-                    {#- -#}
-                    <template x-if="!part.href">
-                      {#- -#}
-                      <span x-text="part.text"></span>
-                      {#- -#}
+                    <template x-if="!block.items">
+                      <p class="whitespace-pre-wrap">{{ linked("block.text") }}</p>
                     </template>
-                    {#- -#}
-                  </span>
-                  {#- -#}
+                  </div>
                 </template>
-                {#- -#}
-              </p>
+              </div>
               <p x-show="!message.text && streaming && index === messages.length - 1"
                  class="font-label-caps text-label-caps text-outline uppercase animate-pulse">Thinking</p>
 
               <!-- Shown once the answer has finished -->
               <div x-show="message.text && !(streaming && index === messages.length - 1)"
                    class="flex flex-col items-start gap-2">
+                {% if assistant_panel.related_label %}
+                <!-- The pages, projects and profiles the answer links to, gathered in one row. -->
+                <template x-if="related(message.text).length">
+                  <div class="flex flex-col gap-2 pt-1">
+                    <button type="button" @click="message.relatedOpen = !message.relatedOpen"
+                            :aria-expanded="message.relatedOpen"
+                            class="flex items-center gap-1 rounded-none font-label-caps text-label-caps text-outline uppercase hover:text-primary transition-colors duration-200">
+                      {{ assistant_panel.related_label }}
+                      <span :class="message.relatedOpen ? 'rotate-180' : ''"
+                            class="material-symbols-outlined text-body-md transition-transform duration-200"
+                            aria-hidden="true">expand_more</span>
+                    </button>
+                    <div x-show="message.relatedOpen" class="flex flex-wrap gap-2">
+                      <template x-for="link in related(message.text)" :key="link.href">
+                        <a :href="link.href"
+                           :target="link.external ? '_blank' : null"
+                           :rel="link.external ? 'noopener noreferrer' : null"
+                           class="flex items-center gap-1 max-w-full px-3 py-1.5 rounded-none border border-outline-variant font-body-md text-label-md text-on-surface hover:bg-surface-container-high hover:border-outline transition-colors duration-200">
+                          <span x-text="link.name" class="min-w-0 truncate"></span>
+                          <span x-show="link.external" class="material-symbols-outlined text-body-md text-outline" aria-hidden="true">open_in_new</span>
+                        </a>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+                {% endif %}
                 {% if assistant_panel.contact_label %}
                 <template x-if="contactHref(index)">
                   <a :href="contactHref(index)" @click.prevent="contact(index)"
@@ -221,6 +277,8 @@
     // What gets linked in an answer: web addresses, email addresses, and paths on this site.
     const LINKS = /https?:\/\/[^\s<>"']+|[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|\/(?:blog|projects)(?:\/[A-Za-z0-9_-]+)*/g;
     const EMAIL = /[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/;
+    // Names for related links (data-links), read on first use.
+    let names = null;
 
     return {
       open: false,
@@ -304,11 +362,39 @@
         this.send(text);
       },
 
-      // `id` arrives when an answer finishes; `rating` is the visitor's thumbs up or down on it.
+      // `id` arrives when an answer finishes; `rating` is the visitor's thumbs up or down on it;
+      // `relatedOpen` says whether its related resources are expanded.
       // Not named `message`: methods called from inside the message list run with its loop
       // variables in scope, where `this.message` is the current message, not this function.
       newMessage(role, text) {
-        return { role, text, failed: false, id: null, rating: null };
+        return { role, text, failed: false, id: null, rating: null, relatedOpen: true };
+      },
+
+      // Split an answer into blocks: paragraphs (separated by blank lines) and lists (runs of lines
+      // starting with "- " or "• "). A list item may be named `item`, a paragraph `block.text`.
+      blocks(text) {
+        const blocks = [];
+        let paragraph = [];
+        const endParagraph = () => {
+          const joined = paragraph.join('\n').trim();
+          if (joined) blocks.push({ text: joined });
+          paragraph = [];
+        };
+        for (const line of text.split('\n')) {
+          const bullet = line.match(/^\s*[-•]\s+(.*)$/);
+          if (bullet) {
+            endParagraph();
+            const last = blocks[blocks.length - 1];
+            if (last && last.items) last.items.push(bullet[1]);
+            else blocks.push({ items: [bullet[1]] });
+          } else if (!line.trim()) {
+            endParagraph();
+          } else {
+            paragraph.push(line);
+          }
+        }
+        endParagraph();
+        return blocks;
       },
 
       // Split an answer into plain text and links. Hrefs are built only from the three patterns
@@ -336,6 +422,41 @@
         }
         if (from < text.length) parts.push({ text: text.slice(from) });
         return parts;
+      },
+
+      // Same reduction as link_key() in app/services/assistant_content.py: host without "www."
+      // plus path without a trailing slash; a link on this site becomes its path alone.
+      linkKey(url) {
+        // Leading slashes collapsed: "//evil.com" as a path would send the chip to another site.
+        const path = url.pathname.replace(/^\/+/, '/').replace(/\/+$/, '') || '/';
+        const host = url.hostname.replace(/^www\./, '');
+        return url.origin === location.origin || host === this.siteHost() ? path : `${host}${path}`;
+      },
+      siteHost() {
+        try { return new URL(this.$root.dataset.siteUrl).hostname.replace(/^www\./, ''); } catch { return ''; }
+      },
+
+      // The web links and site paths in an answer, once each, named from the site's pages,
+      // projects and profiles. Email addresses are left out: the contact button covers them.
+      related(text) {
+        names ??= JSON.parse(this.$root.dataset.links || '{}');
+        const seen = new Set();
+        const links = [];
+        for (const part of this.segments(text)) {
+          if (!part.href || part.href.startsWith('mailto:')) continue;
+          let url;
+          try { url = new URL(part.href, location.origin); } catch { continue; }
+          const key = this.linkKey(url);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const internal = key.startsWith('/');
+          links.push({
+            href: internal ? key : url.href,
+            name: names[key] || key,
+            external: !internal,
+          });
+        }
+        return links;
       },
 
       // A ready-to-send email to the address an answer gives, quoting the question that led to it.
