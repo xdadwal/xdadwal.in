@@ -43,6 +43,18 @@ Facts worked out in advance from his resume, and details the resume leaves out.
 - Recurring themes: AI agents and LLM tooling, performance and observability, services designed
   from scratch, data and event pipelines, and security and access control.
 
+## Tech stack in groups
+
+The skills on his resume, grouped for answers about his stack or skills:
+
+- Languages: Python and JavaScript (Node.js)
+- Frameworks: Django, FastAPI and Express.js
+- Databases: PostgreSQL, MongoDB, Redis and pgvector
+- Queues and messaging: Celery, Kafka and Pub/Sub
+- AI: agentic AI, tool calling, RAG and agent evals
+- Cloud: GCP, Vertex AI and AWS
+- Infrastructure: Docker, Kubernetes (GKE) and CI/CD
+
 ## Each role in his own words, with technologies the resume does not name
 
 - Detect Technologies (https://detectinspections.com), Software Development Engineer III: takes
