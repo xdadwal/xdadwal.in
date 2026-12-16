@@ -22,6 +22,11 @@ restart the site; no code changes are needed.
 | `guardrails.md` | Message length cap, topic check wording and thresholds, replies to blocked messages |
 | `panel.md` | Greeting, placeholder, starter questions, contact button and credit line for the ask bar and chat panel |
 
+The resume PDF is `static/resume.pdf`, served as a download at `/resume`. To update it, replace
+that file (keep the name). `instructions.md` tells the model to give `/resume` when asked for the
+resume, and the chat panel turns that path into a link only because `resume` is in its `LINKS`
+pattern in `templates/partials/assistant.html`.
+
 `python -m scripts.show_context` prints the size of each source the model receives
 (`--full` prints the whole prompt).
 

@@ -17,6 +17,7 @@ related_pages:
   /: "Home"
   /projects: "Projects"
   /blog: "Blog"
+  /resume: "Resume (PDF)"
 # Credit under the message box. Remove credit to hide it; without credit_url it is plain text.
 credit: "Powered by logpose"
 credit_url: "https://github.com/xdadwal/logpose"
