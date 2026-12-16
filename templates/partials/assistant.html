@@ -275,7 +275,7 @@
     const TRY_AGAIN = "Couldn't reach the assistant. Check your connection and try again.";
     const NO_ANSWER = 'No answer came back. Try rephrasing your question.';
     // What gets linked in an answer: web addresses, email addresses, and paths on this site.
-    const LINKS = /https?:\/\/[^\s<>"']+|[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|\/(?:blog|projects)(?:\/[A-Za-z0-9_-]+)*/g;
+    const LINKS = /https?:\/\/[^\s<>"']+|[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|\/(?:blog|projects|resume)(?:\/[A-Za-z0-9_-]+)*/g;
     const EMAIL = /[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/;
     // Names for related links (data-links), read on first use.
     let names = null;

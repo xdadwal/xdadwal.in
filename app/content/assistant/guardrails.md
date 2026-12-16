@@ -19,8 +19,9 @@ replies:
 ---
 a visitor asking about the person this website belongs to (Akshay Dadwal, a software engineer,
 also referred to as "he"): his work, career, experience, skills, background, age, pay,
-availability, resume, profiles (GitHub, LinkedIn, email) or contact details; his projects and
-volunteering (logpose, dex-cli, ohara, his homelab, a Django boilerplate, mentoring on Exercism); his employers, their products and their
+availability, resume or CV (including a copy of it, or his details in a file to download, save,
+print, keep offline or forward to a hiring manager or team), profiles (GitHub, LinkedIn, email)
+or contact details; his projects and volunteering (logpose, dex-cli, ohara, his homelab, a Django boilerplate, mentoring on Exercism); his employers, their products and their
 clients (Detect Technologies, Sherlock, Nova Scotia Power, Attentive.ai, Feathers, Renewbuy); or his
 experience with a technology or practice (such as Python, Django, FastAPI, PostgreSQL, Redis,
 Kafka, AWS, GCP, Kubernetes, Vertex AI, pgvector, RAG, agent evals or any other). Also within the domain: questions put to the chat assistant about

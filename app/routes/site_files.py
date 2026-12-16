@@ -1,4 +1,4 @@
-"""Files crawlers and agents look for at the site root: robots.txt, sitemap.xml, llms.txt."""
+"""Files served at the site root: robots.txt, sitemap.xml, llms.txt, the favicon and the resume."""
 
 from pathlib import Path
 
@@ -12,6 +12,7 @@ from app.templates import templates
 router = APIRouter()
 
 _FAVICON = Path("static/img/favicon.ico")
+_RESUME = Path("static/resume.pdf")
 
 
 @router.api_route("/robots.txt", methods=["GET", "HEAD"])
@@ -42,3 +43,15 @@ async def llms(request: Request):
 @router.api_route("/favicon.ico", methods=["GET", "HEAD"])
 async def favicon() -> FileResponse:
     return FileResponse(_FAVICON, media_type="image/x-icon")
+
+
+# The chat assistant links here when a visitor asks for the resume. Sent as an attachment, so the
+# link downloads the file and the visitor stays on the page with the chat open.
+@router.api_route("/resume", methods=["GET", "HEAD"])
+async def resume() -> FileResponse:
+    return FileResponse(
+        _RESUME,
+        media_type="application/pdf",
+        filename="Akshay_Dadwal_Resume.pdf",
+        content_disposition_type="attachment",
+    )

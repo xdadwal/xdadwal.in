@@ -51,7 +51,7 @@ app/
     projects.py        # GET /projects
     blog.py            # GET /blog, GET /blog/{slug}
     assistant.py       # POST /api/chat, GET /api/chat/history, POST /api/chat/reset, POST /api/chat/feedback
-    site_files.py      # GET /robots.txt, /sitemap.xml, /llms.txt, /favicon.ico
+    site_files.py      # GET /robots.txt, /sitemap.xml, /llms.txt, /favicon.ico, /resume
   models/
     blog.py            # BlogPost Pydantic model
     assistant.py       # assistant content-file and API models
@@ -82,6 +82,7 @@ static/
     output.css         # compiled output (do not edit by hand; gitignored)
   fonts/               # self-hosted fonts (Hanken Grotesk, JetBrains Mono, Material Symbols subset)
   img/                 # link-preview image and favicons
+  resume.pdf           # served as a download at /resume
 scripts/               # export_chats.py, fetch_fonts.py, show_context.py, show_feedback.py (python -m scripts.<name>)
 requirements.txt       # runtime + dev dependencies (pip)
 ruff.toml              # ruff linter/formatter config
